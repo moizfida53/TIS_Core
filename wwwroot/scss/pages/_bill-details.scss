@@ -1,0 +1,273 @@
+// ============================================================================
+// pages/_bill-details.scss
+// Styles for Views/Bills/BillDetails.cshtml (or equivalent view).
+// Migrated from: billDetails.css
+//
+// Print rules have been moved to base/_print.scss.
+// Shared utilities (.btn-sm, .modal-*) live in base/_utilities.scss.
+// ============================================================================
+
+// ── Section entrance animation ────────────────────────────────────────────────
+#billDetails {
+  animation: fadeIn 0.3s ease-in-out;
+
+  h1 {
+    color: $color-info-dark;
+    font-size: 1.25rem;
+  }
+
+  // Card hover elevation — applies to Bootstrap .card inside this section
+  .card {
+    border: none;
+    box-shadow: $shadow-sm;
+    border-radius: $radius-md;
+    transition: box-shadow 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ── Bill info card (outer gradient wrapper) ───────────────────────────────────
+.bill-info-card {
+  background: linear-gradient(135deg, #d4e4f0 0%, #c8dae8 100%);
+  border-radius: $radius-xl;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+// ── Horizontal scroll row ─────────────────────────────────────────────────────
+.bill-info-container {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: nowrap;
+
+  @include custom-scrollbar(horizontal);
+}
+
+// ── Section blocks (Allowance / Business / Personal / Net Total) ──────────────
+.bill-section {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  background: $color-surface;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  position: relative;
+
+  // Collapsed from 3 separate margin-right rules in original CSS
+  &.allowance-section,
+  &.business-section,
+  &.personal-section {
+    margin-right: 1rem;
+  }
+}
+
+.net-total-section {
+  background: $color-surface;
+  padding: 0.75rem 1.7rem;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+// ── Grouped field block ───────────────────────────────────────────────────────
+.bill-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid;
+  border-radius: 7px;
+  padding: 5px;
+}
+
+.bill-group-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: -17px;
+  z-index: 99;
+  position: absolute;
+  background: $color-surface;
+  padding: 0 5px;
+}
+
+// ── Label / value pair ────────────────────────────────────────────────────────
+.info-label { color: #555; }
+.info-value  { font-weight: 500; }
+
+// ── Individual bill field ─────────────────────────────────────────────────────
+.bill-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+
+  label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #374151;
+    white-space: nowrap;
+    margin-bottom: 0;
+    line-height: 1.2;
+  }
+
+  .value {
+    font-size: 1rem;
+    font-weight: bolder;
+    font-family: $font-mono;
+    color: #111827;
+    white-space: nowrap;
+  }
+}
+
+// ── Net total ─────────────────────────────────────────────────────────────────
+.net-total-item {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+
+  label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #111827;
+  }
+}
+
+// No !important needed here — correct cascade handles it
+.net-total {
+  margin-top: 6px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $color-danger;
+  font-family: $font-mono;
+}
+
+// ── Table ─────────────────────────────────────────────────────────────────────
+#grdBillDetails {
+  min-height: 200px;
+}
+
+// ── JS-toggled visibility ─────────────────────────────────────────────────────
+#allowanceSection.hide-section,
+#personalSection.hide-section,
+#a1TD.d-none,
+#a2TD.d-none,
+#a3TD.d-none,
+#p1TD.d-none,
+#p2TD.d-none {
+  display: none !important;
+}
+
+// ── Responsive ───────────────────────────────────────────────────────────────
+
+@include respond-between(lg, xxl) {
+  .bill-section {
+    gap: 1.25rem;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .bill-item .value {
+    font-size: 0.95rem;
+  }
+}
+
+@include respond-below(lg) {
+  .bill-info-card {
+    padding: 0.75rem;
+  }
+
+  .bill-section {
+    gap: 1rem;
+    padding: 0.65rem 1rem;
+  }
+
+  .bill-item {
+    label     { font-size: 0.7rem; }
+    .value    { font-size: 0.9rem; }
+  }
+
+  .net-total-item label { font-size: 0.875rem; }
+
+  .net-total { font-size: 1.25rem; }
+
+  .bill-info-container {
+    padding-bottom: 0.5rem;
+  }
+}
+
+@include respond-below(md) {
+  .bill-info-container {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .bill-section {
+    margin-right: 0 !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    &.allowance-section,
+    &.business-section,
+    &.personal-section {
+      gap: 0.75rem;
+    }
+  }
+
+  .bill-item {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .net-total-section {
+    margin-left: 0;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+
+  .net-total-item {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@include respond-below(sm) {
+  .bill-info-card {
+    padding: 0.5rem;
+    border-radius: $radius-md;
+  }
+
+  .bill-section {
+    padding: 0.5rem 0.75rem;
+    gap: 0.5rem;
+  }
+
+  .bill-item {
+    min-width: 70px;
+
+    label  { font-size: 0.65rem; }
+    .value { font-size: 0.85rem; }
+  }
+
+  .net-total-section {
+    padding: 0.75rem 1rem;
+  }
+
+  .net-total-item label { font-size: 0.8rem; }
+
+  .net-total { font-size: 1.1rem; }
+}

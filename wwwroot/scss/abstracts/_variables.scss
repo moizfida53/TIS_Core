@@ -1,0 +1,78 @@
+// ============================================================================
+// abstracts/_variables.scss
+// All design tokens for the application.
+//
+// HOW BOOTSTRAP OVERRIDE WORKS IN ASP.NET CORE MVC:
+//   This file is imported BEFORE bootstrap in site.scss.
+//   Any $variable declared here overwrites Bootstrap's own _variables.scss
+//   before it compiles — no specificity battles needed.
+// ============================================================================
+
+// ── Brand palette ─────────────────────────────────────────────────────────────
+$brand-primary:       #26a8b9;   // navbar, header bg, admin button
+$brand-primary-dark:  #1a8fa0;   // hover states
+$brand-blue:          #2D98CB;   // nav-pills active
+$brand-blue-light:    #E1F4FB;   // nav-pills background
+$brand-navy:          #1a2a4a;   // table headers, page titles
+$brand-navy-mid:      #243555;   // gradient secondary stop
+
+// ── Semantic / status colors ──────────────────────────────────────────────────
+$color-danger:        #dc3545;
+$color-danger-light:  #fee2e2;
+$color-danger-dark:   #991b1b;
+
+$color-warning:       #ffc107;
+$color-warning-light: #fff3cd;
+$color-warning-dark:  #856404;
+
+$color-success:       #20c997;
+$color-success-light: #d1fae5;
+$color-success-dark:  #065f46;
+
+$color-info:          #0d6efd;   // Bootstrap primary
+$color-info-light:    #dbeafe;
+$color-info-dark:     #1e40af;
+
+$color-purple:        #6f42c1;
+$color-purple-light:  #ede9fe;
+$color-purple-dark:   #5b21b6;
+
+$color-orange:        #fd7e14;
+$color-orange-light:  #fff0e5;
+$color-orange-dark:   #9a3412;
+
+// ── Neutrals ──────────────────────────────────────────────────────────────────
+$color-page-bg:       #f4f6fb;
+$color-surface:       #ffffff;
+$color-surface-soft:  #f8fbff;
+$color-surface-alt:   #f1f4fb;
+$color-border:        #dde4f0;
+$color-border-light:  #edf0f7;
+$color-text-primary:  $brand-navy;
+$color-text-muted:    #6c757d;
+$color-text-hint:     #8a9ab5;
+
+// ── Typography ────────────────────────────────────────────────────────────────
+$font-mono: 'Courier New', Courier, monospace;
+
+// ── Spacing & shape ───────────────────────────────────────────────────────────
+$radius-sm:   6px;
+$radius-md:   8px;
+$radius-lg:   10px;
+$radius-xl:   12px;
+$radius-pill: 999px;
+
+// ── Shadows ───────────────────────────────────────────────────────────────────
+$shadow-sm:   0 2px 8px  rgba(0, 0, 0, 0.08);
+$shadow-md:   0 2px 12px rgba(0, 0, 0, 0.07);
+$shadow-lg:   0 4px 24px rgba(0, 0, 0, 0.18);
+$shadow-card: 0 3px 14px rgba(0, 0, 0, 0.09);
+
+// ── Bootstrap variable overrides ──────────────────────────────────────────────
+// These are read by Bootstrap's own _variables.scss at compile time,
+// so Bootstrap components (buttons, modals, alerts) automatically use them.
+$primary:        $color-info;
+$body-bg:        $color-page-bg;
+$border-radius:  $radius-md;
+$border-color:   $color-border;
+$font-size-base: 0.875rem;  // 14px; bumped to 16px at md breakpoint in _base.scss

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TIS_Core</title>
+
+    <link href="~/lib/datatables.net-bs5/datatables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="~/lib/datatables.net-responsive-bs5/responsive.bootstrap5.min.css" rel="stylesheet" />
+    <link href="~/lib/font-awesome/css/all.min.css" rel="stylesheet" />
+    <link href="~/lib/sweetalert2/sweetalert2.min.css" rel="stylesheet" />
+
+    @*Your compiled SCSS bundle — contains navbar + all page styles *@
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <!-- ── Global Loader ──────────────────────────────────────── -->
+    <div id="tis-loader" style="display:none;">
+        <div class="spinner-border" role="status">
+            <span class="visually-hidden">Loading…</span>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <header class="header d-flex">
+            <div class="header-container">
+                <div class="logo d-flex align-items-center">
+                    <img id="tisLogo" src="~/images/logo.png" />
+                </div>
+
+                <div class="nav-container">
+                    <nav class="nav-menu">
+                        <h2><span class="h2-text">Telecom</span> Invoicing System</h2>
+                    </nav>
+                </div>
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <p id="adminName" class="fw-bold m-0 text-white">
+                        Welcome moiz
+                    </p>
+                    <button id="btnAdmin" class="admin-button"> <span>Admin</span></button>
+                    <button id="btnMobileTabs" class="btn btn-outline-secondary d-lg-none me-2 border-0 bg-transparent text-dark" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-expanded="false" aria-controls="mobileTabsCollapse">
+                        <i class="fa fa-bars fs-3"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+    </div>
+    <div class="container-fluid">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/datatables.net/datatables.min.js"></script>
+    <script src="~/lib/datatables.net-bs5/datatables.bootstrap5.min.js"></script>
+    <script src="~/lib/sweetalert2/sweetalert2.all.min.js"></script>
+
+    <script src="~/js/tis-utils.js" asp-append-version="true"></script>
+    <script src="~/js/MasterPage.js" asp-append-version="true"></script>
+    <script src="~/js/email-templates-misc.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+// ============================================================================
+// base/_utilities.scss
+// Shared utility classes and global component overrides
+// used across multiple Views / Partial Views.
+//
+// Migrated from: Index.css (.bg-lightblue, .bg-darkblue, .fw-medium),
+//                billDetails.css (buttons, forms, modal, table-responsive)
+// ============================================================================
+
+// ── Background helpers ────────────────────────────────────────────────────────
+.bg-lightblue {
+  background: $brand-blue-light !important;
+}
+
+.bg-darkblue {
+  background-color: $brand-blue !important;
+  color: $color-surface;
+}
+
+// ── Typography helpers ────────────────────────────────────────────────────────
+.fw-medium {
+  font-weight: 500 !important;
+}
+
+// ── Bootstrap button-sm enhancements ─────────────────────────────────────────
+// Applied to every .btn-sm instance in the project
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: $radius-md;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  i {
+    font-size: 0.8rem;
+  }
+}
+
+// ── Form helpers ──────────────────────────────────────────────────────────────
+.form-select-sm,
+.form-control-sm {
+  font-size: 0.875rem;
+}
+
+.form-label.small {
+  margin-bottom: 0.25rem;
+}
+
+.form-check-label {
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+// ── Modal overrides ───────────────────────────────────────────────────────────
+// Shared across all Bootstrap modals in the project
+.modal-header {
+  background: linear-gradient(135deg, $color-info-dark 0%, #1e3a8a 100%);
+  color: $color-surface;
+  border-top-left-radius: $radius-md;
+  border-top-right-radius: $radius-md;
+}
+
+.modal-content {
+  border-radius: $radius-md;
+  border: none;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+// ── Table-responsive rounding ─────────────────────────────────────────────────
+.table-responsive {
+  border-radius: 0 0 $radius-md $radius-md;
+}
+
+// ── Global loader overlay ─────────────────────────────────────────────────────
+// Shown via JS: document.getElementById('loaderDiv').classList.add('show-loader')
+#loaderDiv {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+
+  &.show-loader {
+    display: flex;
+  }
+}
+
+.loader-box {
+  @include card-surface($radius-xl, $shadow-lg);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 40px;
+  font-weight: 600;
+  font-size: 15px;
+}

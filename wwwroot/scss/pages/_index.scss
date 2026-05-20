@@ -1,0 +1,30 @@
+// ============================================================================
+// pages/_index.scss
+// Styles for Views/Bills/Index.cshtml (master bill list page).
+// Migrated from: Index.css
+//
+// Utility classes (.bg-lightblue, .bg-darkblue) are in base/_utilities.scss
+// because they are reused in other views.
+// ============================================================================
+
+// ── Bootstrap nav-pills override ─────────────────────────────────────────────
+// Scoped to this page's tab navigation
+.nav-pills {
+  .nav-link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: $brand-blue;
+    background-color: $brand-blue-light;
+    transition: all 0.25s ease;
+
+    &.active {
+      background-color: $brand-blue;
+      color: $color-surface;
+
+      .badge {
+        background-color: $color-surface !important;
+        color: $brand-blue;
+      }
+    }
+  }
+}
